@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Con Todo Mi Corazón</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Styler.css">
+</head>
+<body>
+
+    <div class="bg-hearts" id="hearts-container"></div>
+
+    <div class="container">
+        <div class="heart">❤</div>
+        <h1>Lo Siento...</h1>
+        <p>
+            Hola Celimar,<br><br>
+            A veces uno como persona cometemos errores sin querer herir a las personas que más nos importan. He estado pensando mucho y me duele saber que las cosas no están bien entre nosotros, lo que hice la otra vez fue un error mío y asumo toda la responsabilidad, pero lo que está pasando entre nosotros me preocupa mucho, ya tengo días que no sé cómo estas, desde aquel día no sé nada de ti y solo nos vimos dos veces en persona la cual solo era para algo importante. Te pido disculpo por todo lo ocasionado y espero poder volver hablar contigo.
+        </p>
+        <p>
+            Te valoro muchísimo y mi único deseo es volver a hablar de nuevo contigo, ver esa sonrisa que ilumina mis días siempre. ¿Me darías la oportunidad de hablar y arreglarlo?
+        </p>
+        <button class="btn" onclick="mostrarMensaje()">Para ti...</button>
+        <div id="extra-message" style="display:none; margin-top: 20px; font-style: italic;">
+            "Prometo esforzarme más cada día. Eres muy especial para mí."
+        </div>
+    </div>
+
+    <script>
+        function mostrarMensaje() {
+            const msg = document.getElementById('extra-message');
+            msg.style.display = 'block';
+            msg.style.animation = 'fadeIn 1s forwards';
+        }
+
+        // Crear corazoncitos cayendo
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            heart.style.color = 'rgba(255, 77, 109, 0.3)';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+            
+            document.getElementById('hearts-container').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Estilo de la animación de caída
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
